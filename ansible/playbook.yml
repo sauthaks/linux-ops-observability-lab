@@ -1,0 +1,19 @@
+---
+- name: Linux Server Automation
+  hosts: local
+
+  tasks:
+
+    - name: Create application directory
+      file:
+        path: /tmp/devops-app
+        state: directory
+
+    - name: Create test file
+      copy:
+        dest: /tmp/devops-app/info.txt
+        content: "Ansible automation successful"
+
+    - name: Display success message
+      debug:
+        msg: "Linux automation completed successfully"
